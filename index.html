@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16253d" />
+  <title>Pepe &amp; Marina: 4 Años de Aventuras</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Videojuego Pepe y Marina">
+    <canvas id="game" width="1280" height="720" aria-label="Canvas del videojuego"></canvas>
+
+    <section id="title-screen" class="screen visible">
+      <div class="title-card pixel-panel">
+        <p class="eyebrow">UNA HISTORIA EN 8-BIT</p>
+        <h1>PEPE <span>&amp;</span> MARINA</h1>
+        <h2>4 AÑOS DE AVENTURAS</h2>
+        <p class="title-copy">Cuatro años, un montón de recuerdos<br />y una ruta que todavía no ha terminado.</p>
+        <button id="play-button" class="pixel-button primary">JUGAR</button>
+        <p class="hint">Flechas / WASD para moverte · Espacio para saltar</p>
+      </div>
+      <div class="level-picker" aria-label="Seleccionar nivel">
+        <span>VOLVER A:</span>
+        <button class="level-button selected" data-level="0">1</button>
+        <button class="level-button" data-level="1">2</button>
+        <button class="level-button" data-level="2">3</button>
+        <button class="level-button" data-level="3">4</button>
+      </div>
+    </section>
+
+    <div id="game-actions">
+      <button id="pause-button" class="action-button" aria-label="Pausar el juego">Ⅱ PAUSA</button>
+      <button id="sound-button" class="action-button" aria-pressed="false" aria-label="Silenciar sonido">SONIDO: SÍ</button>
+    </div>
+    <section id="pause-screen" class="screen overlay-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="pause-card pixel-panel">
+        <p class="eyebrow">UN RESPIRO EN EL CAMINO</p>
+        <h2 id="pause-title">Seguimos cuando quieras</h2>
+        <p>Recoge los recuerdos dorados. Chocar con las personas, gaviotas, maletas o bolas de nieve te devuelve al último descanso. Esquiva a las personas o salta encima para superarlas. Irene y Marina son tus aliadas. Al reaparecer tienes dos segundos de protección y conservas tus recuerdos.</p>
+        <button id="resume-button" class="pixel-button primary">CONTINUAR</button>
+        <button id="menu-button" class="pixel-button">ELEGIR AÑO</button>
+        <p class="hint">Esc / P: pausa · Flechas / WASD: mover · Espacio: saltar</p>
+      </div>
+    </section>
+
+    <section id="level-banner" class="screen overlay-screen">
+      <div class="banner-card pixel-panel">
+        <p id="banner-year" class="eyebrow">AÑO 1</p>
+        <h2 id="banner-title">Donde empezó todo</h2>
+        <p id="banner-location">Punta de San Felipe · Cádiz</p>
+        <div class="loading-dots">● ● ●</div>
+      </div>
+    </section>
+
+    <section id="memory-dialog" class="screen overlay-screen" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-card pixel-panel">
+        <div class="dialog-avatar" id="dialog-avatar">♥</div>
+        <div>
+          <p class="dialog-label" id="dialog-label">RECUERDO ENCONTRADO</p>
+          <h2 id="dialog-title">Un recuerdo</h2>
+          <p id="dialog-text"></p>
+        </div>
+        <button id="dialog-continue" class="pixel-button small">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section id="victory-modal" class="screen overlay-screen" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="victory-card pixel-panel">
+        <div class="victory-sparkles">✦ ♥ ✦</div>
+        <p class="eyebrow">EL VIAJE CONTINÚA</p>
+        <h2 id="victory-title">¡FELIZ 4º ANIVERSARIO,<br />MARINA! <span>♥</span></h2>
+        <p>Desde aquel primer día en la Punta de San Felipe hasta haber recorrido media Europa juntos… ¿Quién lo diría? Pero aquí estamos, después de cuatro años de aventuras, risas, frío, conciertos y recuerdos que son solo nuestros.</p>
+        <div class="gift-box">
+          <!-- PERSONALIZAR AQUÍ EL REGALO FINAL -->
+          <p class="gift-label">NUESTRA PRÓXIMA AVENTURA</p>
+          <strong>VALE POR:</strong>
+          <span id="gift-text">Una cena romántica donde quieras.</span>
+        </div>
+        <div class="modal-actions">
+          <button id="restart-button" class="pixel-button primary">VOLVER A JUGAR</button>
+          <button id="close-victory" class="pixel-button">SEGUIR MIRANDO</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="heart-meter" title="Avance por el nivel"><span class="progress-label">RUTA</span><i><b id="heart-fill"></b></i></div>
+        <div class="hud-chip">AÑO <strong id="hud-level">1</strong></div>
+      </div>
+      <div class="hud-center" id="hud-location">PUNTA DE SAN FELIPE · CÁDIZ</div>
+      <div class="hud-right"><span id="memory-count">Recuerdos 0/2 · ♥ 0</span></div>
+    </div>
+
+    <div id="touch-controls" aria-label="Controles táctiles">
+      <button class="touch-button" data-action="left" aria-label="Mover a la izquierda">◀</button>
+      <button class="touch-button" data-action="right" aria-label="Mover a la derecha">▶</button>
+      <button class="touch-button jump" data-action="jump" aria-label="Saltar">▲</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <p id="rotate-hint">En horizontal verás mejor el camino ↻</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
